@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcelo Tello | Portfolio</title>
+<meta name="description" content="Marcelo Tello – HR Analyst, People Analytics and Business Analysis. Toronto, ON.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, confident, professional – a Canadian job-market portfolio
+   IDEA: a career path built in stages, like the Career Plan he ran
+   PICTURE: a stepped path of stages rising across the hero, with his key figures on the steps
+   COLOUR and TYPE: deep evergreen field, warm white, coral accent; Plus Jakarta Sans throughout
+   LAYOUT: full-width bands, sticky nav, hero with stepped picture, cards for projects, tables for credentials */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f6f2,#0f1716);--card:light-dark(#ffffff,#16211f);--ink:light-dark(#14201e,#e8efec);
+--mute:light-dark(#55625f,#9fb0ab);--line:light-dark(#e1e3dd,#26332f);
+--deep:#0f3b36;--deep2:#15524a;--acc:#ff6a4d;--acc2:light-dark(#c4442a,#ff8a72)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto}
+.band{padding:clamp(48px,6vw,88px) max(5vw,16px)}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
+h3{font-size:20px;font-weight:700}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 32px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:var(--deep);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);flex-wrap:wrap}
+nav .brand{font-weight:800;text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:4px 18px;flex-wrap:wrap}
+nav .links a{text-decoration:none;font-size:15px;opacity:.85}
+nav .links a:hover{opacity:1;text-decoration:underline}
+/* hero */
+.hero{background:var(--deep);color:#f3f7f5;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.who{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+.avatar{width:88px;height:88px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800;font-size:30px;position:relative;overflow:hidden;flex:none;border:3px solid rgba(255,255,255,.25)}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero h1{font-size:clamp(38px,5.2vw,58px);font-weight:800;letter-spacing:-.03em}
+.role{font-size:18px;color:#bfe0d7;margin:6px 0 0}
+.hero p.intro{font-size:17px;color:#d9e8e3;max-width:56ch;margin:0 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px}
+.btn.p{background:var(--acc);color:#fff}.btn.p:hover{background:#ff5533}
+.btn.s{border:2px solid rgba(255,255,255,.4);color:#fff}.btn.s:hover{border-color:#fff}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.steps{position:relative;align-self:end;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;gap:10px;min-height:360px}
+.step{background:linear-gradient(180deg,#1f6a5f,#185a51);border-radius:14px 14px 0 0;padding:16px 14px;color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.18);animation:rise .9s ease both}
+.step:nth-child(1){height:42%}.step:nth-child(2){height:58%;animation-delay:.1s}.step:nth-child(3){height:76%;animation-delay:.2s}.step:nth-child(4){height:96%;background:linear-gradient(180deg,#ff7a5f,#e8553a);animation-delay:.3s}
+.step b{display:block;font-size:clamp(22px,2.6vw,32px);font-weight:800;line-height:1.05}
+.step span{display:block;font-size:13px;line-height:1.35;margin-top:6px;opacity:.9}
+@keyframes rise{from{transform:translateY(30px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.step{animation:none}html{scroll-behavior:auto}}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px}
+.about p{margin:0 0 16px;max-width:66ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.box h3{margin-bottom:14px}
+.targets{margin:0;padding-left:18px}.targets li{margin:4px 0}
+/* experience */
+.alt{background:light-dark(#eceee8,#121c1a)}
+.job{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;padding:28px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0}
+.when{color:var(--mute);font-size:15px;font-weight:600;white-space:nowrap}
+.job h3 span{display:block;font-size:16px;font-weight:500;color:var(--mute);margin-top:4px}
+.job ul{margin:12px 0 0;padding-left:20px}.job li{margin:6px 0}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--acc2);margin-bottom:6px}
+.resume-cta{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.btn.d{background:var(--deep);color:#fff}.btn.d:hover{background:var(--deep2)}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.skills ul{margin:0;padding-left:18px}
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column}
+.proj .num{font-weight:800;color:var(--acc2);font-size:14px}
+.proj h3{margin:6px 0 10px}
+.proj p{margin:0 0 14px;color:var(--mute)}
+.kpis{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+.kpi{background:light-dark(#e7f1ee,#1c2d2a);border-radius:12px;padding:10px 14px}
+.kpi b{display:block;font-size:22px;line-height:1.1;color:light-dark(var(--deep),#9fe0cf)}
+.kpi span{font-size:13px;color:var(--mute)}
+details{border-top:1px solid var(--line);margin-top:auto}
+summary{cursor:pointer;font-weight:700;padding:14px 0 4px;min-height:44px;list-style:none;display:flex;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-size:16px;flex:none}
+details[open] summary::before{content:"–"}
+details h4{margin:16px 0 6px;font-size:15px}
+details ul,details ol{margin:0;padding-left:20px}details li{margin:4px 0}
+.tools{font-size:14px;color:var(--mute);margin-top:14px}
+.note{font-size:14px;color:var(--mute);margin-top:20px}
+/* tables */
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+tr:last-child td{border-bottom:0}
+td a{color:var(--acc2);font-weight:600}
+.nowrap{white-space:nowrap}
+.subh{margin:36px 0 14px}
+/* contact */
+.contact{background:var(--deep);color:#f3f7f5}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact p{color:#cfe2dc;margin:0}
+.clist{display:grid;gap:12px}
+.clist a,.clist div{display:flex;flex-direction:column;background:rgba(255,255,255,.07);border-radius:14px;padding:14px 18px;text-decoration:none;overflow-wrap:anywhere}
+.clist small{opacity:.7;font-size:13px}
+footer{background:#0b2c28;color:#a9c7bf;text-align:center;padding:20px;font-size:14px}
+@media(max-width:860px){.hero .wrap,.about,.contact .wrap{grid-template-columns:minmax(0,1fr)}.steps{min-height:260px}.projects,.skills{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr);gap:6px}}
+@media(max-width:600px){nav .links{gap:4px 14px}nav .links a{font-size:14px}.step span{font-size:12px}.step{padding:12px 8px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top">Marcelo Tello</a>
+  <div class="links">
+    <a href="#about">About</a><a href="#resume">Resume</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <div class="who">
+      <div class="avatar">MT<img src="photo.jpg" alt="Marcelo Tello" onerror="this.remove()"></div>
+      <div>
+        <h1>Marcelo Tello</h1>
+        <p class="role">HR Analyst · People Analytics · Business Analysis</p>
+      </div>
+    </div>
+    <p class="intro">HR Analyst with 3+ years of experience turning people data into better decisions. Now studying Information Systems Business Analysis at George Brown College in Toronto.</p>
+    <div class="btns">
+      <a class="btn p" href="#projects">View my projects</a>
+      <a class="btn s" href="Resume_Marcelo_Tello.pdf" target="_blank" rel="noopener">Download resume</a>
+    </div>
+  </div>
+  <div class="steps" aria-label="Career highlights">
+    <div class="step"><b>300</b><span>employees in programs I managed</span></div>
+    <div class="step"><b>~90%</b><span>performance objective completion</span></div>
+    <div class="step"><b>27</b><span>employees advanced a career stage</span></div>
+    <div class="step"><b>5-year</b><span>recruitment budget approved</span></div>
+  </div>
+</div></header>
+
+<section class="band" id="about"><div class="wrap about">
+  <div>
+    <h2>About me</h2>
+    <p>I'm Marcelo Tello, an HR Analyst based in Toronto with 3+ years of experience in Human Resources and a strong focus on people data. As People &amp; Culture Analyst at Telefónica Cybersecurity &amp; Cloud Tech in Lima, I led the company's Career Plan program for 300 employees, managed the annual performance cycle in SAP SuccessFactors, and built monthly Power BI dashboards for the General Manager and department managers.</p>
+    <p>I hold a Bachelor's degree in Administration from Universidad de Lima and completed the People Analytics postgraduate program at George Brown College. I am currently studying Information Systems Business Analysis at George Brown, where I am building skills in requirements gathering, process analysis and information systems.</p>
+    <p>My goal is to bring HR, data and business analysis together, helping organizations make better people decisions and improve the processes behind them.</p>
+    <div class="chips">
+      <span class="chip">Power BI</span><span class="chip">SAP SuccessFactors</span><span class="chip">Excel</span><span class="chip">Workday</span><span class="chip">KPI Dashboards</span><span class="chip">Performance Management</span><span class="chip">Career Development</span><span class="chip">Vendor Management</span><span class="chip">Requirements Gathering</span><span class="chip">Stakeholder Management</span>
+    </div>
+  </div>
+  <aside class="box">
+    <h3>Roles I'm looking for</h3>
+    <ul class="targets">
+      <li>HR Analyst</li><li>People Analytics Analyst</li><li>HRIS Analyst</li><li>Talent Management Analyst</li><li>Workforce Analyst</li><li>Business Analyst (Junior)</li>
+    </ul>
+    <p class="note">Based in Toronto, ON · Spanish (native) · English (professional)</p>
+  </aside>
+</div></section>
+
+<section class="band alt" id="resume"><div class="wrap">
+  <div class="resume-cta">
+    <div><h2>Resume</h2><p class="lead" style="margin:0">HR experience in Peru, now building on it with analytics and business analysis studies in Canada.</p></div>
+    <a class="btn d" href="Resume_Marcelo_Tello.pdf" target="_blank" rel="noopener">Download PDF</a>
+  </div>
+
+  <div class="job">
+    <div class="when">Nov 2022 – Aug 2025</div>
+    <div>
+      <h3>People &amp; Culture Analyst<span>Telefónica Cybersecurity &amp; Cloud Tech · Lima, Peru</span></h3>
+      <ul>
+        <li>Designed monthly Power BI dashboards on absenteeism, turnover, vacations, training and recruitment for the General Manager and all department managers.</li>
+        <li>Led the company's Career Plan program for 300 employees, coordinating development discussions with managers; 27 employees advanced a career stage.</li>
+        <li>Managed the annual performance cycle in SAP SuccessFactors for 300 employees, reaching ~90% objective completion.</li>
+        <li>Led the tender to renew the recruitment service provider, coordinating with Procurement, Finance and the Spain headquarters, and secured a 5-year budget approval.</li>
+        <li>Improved HR data accuracy through monthly reports and an optimized database structure.</li>
+        <li>Handled HR transactions such as promotions, new hires and contract renewals.</li>
+        <li>Coordinated onboarding, induction and Welcome Day sessions for all new employees.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="job">
+    <div class="when">Mar 2022 – Nov 2022</div>
+    <div>
+      <h3>People &amp; Culture Intern<span>Unilabs · Lima, Peru</span></h3>
+      <ul>
+        <li>Maintained and updated employee data in the HRIS, ensuring 100% accuracy for audits.</li>
+        <li>Monitored attendance and overtime logs to support accurate payroll processing.</li>
+        <li>Prepared monthly KPI reports on leave, turnover and exit survey feedback.</li>
+        <li>Assisted in organizing corporate events, coordinating vendors and logistics.</li>
+        <li>Issued employee IDs and managed delivery of key HR documentation.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="job">
+    <div class="when">Aug 2025 – Present</div>
+    <div>
+      <span class="tag">Canadian experience</span>
+      <h3>Server<span>Firkin on Bay Street · Toronto, ON</span></h3>
+      <ul>
+        <li>Delivered attentive customer service by running food and ensuring orders were accurate.</li>
+        <li>Collaborated with team members to resolve issues quickly and keep daily operations running smoothly.</li>
+        <li>Addressed guest concerns with professionalism, clear communication and problem-solving.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="skills">
+    <div class="box"><h3>HR &amp; People</h3><ul><li>Performance Management</li><li>Career Development</li><li>Recruitment &amp; Onboarding</li><li>HR Operations</li><li>Vendor Management</li></ul></div>
+    <div class="box"><h3>Analytics &amp; Systems</h3><ul><li>Power BI, Excel, Access</li><li>Google Colab</li><li>SAP SuccessFactors</li><li>Workday, Genesys</li></ul></div>
+    <div class="box"><h3>Business</h3><ul><li>KPI Tracking &amp; Dashboards</li><li>Requirements Gathering</li><li>Stakeholder Management</li><li>Process Improvement</li><li>Corporate Communication</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="projects"><div class="wrap">
+  <h2>Professional projects</h2>
+  <p class="lead">Selected work from my role as People &amp; Culture Analyst at Telefónica Cybersecurity &amp; Cloud Tech. Company data is confidential, so these case studies describe the work and results without internal figures or screenshots.</p>
+
+  <div class="projects">
+    <article class="proj">
+      <span class="num">Project 1</span>
+      <h3>Career Plan Program</h3>
+      <p>A structured framework that gave all 300 employees a clear path to grow, be recognized and be rewarded, created because high-potential employees were leaving without any formal recognition.</p>
+      <div class="kpis">
+        <div class="kpi"><b>300</b><span>employees covered</span></div>
+        <div class="kpi"><b>27</b><span>advanced a stage</span></div>
+        <div class="kpi"><b>82+</b><span>development areas</span></div>
+        <div class="kpi"><b>58</b><span>new opportunities</span></div>
+      </div>
+      <details>
+        <summary>Role, process and results</summary>
+        <h4>My role</h4>
+        <ul><li>Led the program end to end and coordinated career development discussions with managers.</li><li>Facilitated sessions where managers assessed their teams against the career framework.</li><li>Linked career plan results to the performance cycle so advancement was based on objective criteria.</li></ul>
+        <h4>Process</h4>
+        <ol><li>Built the framework around 15 career stages.</li><li>Met with managers to evaluate each team member's current stage and progress.</li><li>Cross-checked career advancement against performance results.</li><li>Employees with strong performance who moved up a stage received a 5% salary increase and formal recognition.</li></ol>
+        <h4>Results</h4>
+        <ul><li>27 employees advanced to a higher career stage, made possible by close collaboration between HR and managers.</li><li>Identified 82+ employee development areas and 58 new development opportunities.</li><li>Created a transparent link between performance, growth and pay.</li></ul>
+        <p class="tools"><b>Tools:</b> SAP SuccessFactors</p>
+      </details>
+    </article>
+
+    <article class="proj">
+      <span class="num">Project 2</span>
+      <h3>Performance Management Cycle</h3>
+      <p>The annual performance cycle for 300 employees in SAP SuccessFactors, from objective setting to year-end evaluations and feedback meetings.</p>
+      <div class="kpis">
+        <div class="kpi"><b>300</b><span>employees</span></div>
+        <div class="kpi"><b>~90%</b><span>objective completion</span></div>
+        <div class="kpi"><b>4</b><span>objective categories</span></div>
+      </div>
+      <details>
+        <summary>Role, process and results</summary>
+        <h4>My role</h4>
+        <ul><li>Administered the full cycle in SAP SuccessFactors.</li><li>Monitored completion and followed up with employees and managers to keep the cycle on track.</li><li>Coordinated year-end evaluations and the feedback meetings that followed.</li></ul>
+        <h4>Process</h4>
+        <ol><li><b>Objective setting:</b> each employee set objectives in four categories: technology skill development, improvement within their area, professional certification, and annual department objectives.</li><li><b>Tracking:</b> monitored uploads and followed up with employees who had not entered their objectives.</li><li><b>Evaluation:</b> ensured managers completed year-end evaluations for their teams.</li><li><b>Feedback:</b> coordinated feedback meetings between managers and employees.</li></ol>
+        <h4>Results</h4>
+        <ul><li>Reached ~90% objective completion through consistent follow-up.</li><li>Supplied the performance data used for career plan advancement and salary increases.</li></ul>
+        <p class="tools"><b>Tools:</b> SAP SuccessFactors</p>
+      </details>
+    </article>
+
+    <article class="proj">
+      <span class="num">Project 3</span>
+      <h3>HR Analytics Dashboards</h3>
+      <p>Monthly Power BI dashboards that gave the General Manager and all department managers timely, reliable people data, from vacation balances to the reasons behind employee exits.</p>
+      <div class="kpis">
+        <div class="kpi"><b>Monthly</b><span>updates</span></div>
+        <div class="kpi"><b>5</b><span>KPI areas</span></div>
+        <div class="kpi"><b>All</b><span>managers + GM</span></div>
+      </div>
+      <details>
+        <summary>Role, KPIs and results</summary>
+        <h4>My role</h4>
+        <ul><li>Designed the dashboards and selected the KPIs they tracked.</li><li>Consolidated data from SAP SuccessFactors and the company's Excel employee database.</li><li>Updated and distributed the dashboards every month.</li><li>Improved data accuracy by optimizing the structure of the HR database.</li></ul>
+        <h4>KPIs tracked</h4>
+        <ul><li>Absenteeism</li><li>Turnover and exit reasons</li><li>Vacation balances</li><li>Training metrics</li><li>Recruitment performance</li></ul>
+        <h4>Results</h4>
+        <ul><li>Became a monthly decision-making tool for the General Manager and all managers.</li><li>Helped leaders track vacation balances and understand why employees were leaving.</li><li>Made HR reporting more accurate and reliable.</li></ul>
+        <p class="tools"><b>Tools:</b> Power BI, SAP SuccessFactors, Excel</p>
+      </details>
+    </article>
+
+    <article class="proj">
+      <span class="num">Project 4</span>
+      <h3>Recruitment Vendor Management &amp; Tender</h3>
+      <p>Managed the relationship with Manpower, the company's recruitment provider, and led the competitive tender to renew the service, from defining requirements to securing a five-year budget.</p>
+      <div class="kpis">
+        <div class="kpi"><b>5-year</b><span>budget approved</span></div>
+        <div class="kpi"><b>3</b><span>stakeholder groups aligned</span></div>
+      </div>
+      <details>
+        <summary>Role, process and results</summary>
+        <h4>My role</h4>
+        <ul><li>Managed the day-to-day vendor relationship and processed monthly service payments.</li><li>Led the tender process, with several recruitment firms participating, including Adecco.</li><li>Defined current and future service requirements.</li><li>Coordinated with Procurement (whose platform ran the tender), Finance and the corporate headquarters in Spain.</li></ul>
+        <h4>Process</h4>
+        <ol><li><b>Vendor management:</b> oversaw the service delivered and processed monthly payments.</li><li><b>Requirements:</b> identified what the company needed from the service now and in the future.</li><li><b>Tender:</b> ran the process through Procurement's platform with competing firms.</li><li><b>Approvals:</b> aligned with the Spain headquarters and secured Finance approval for a five-year budget.</li></ol>
+        <h4>Results</h4>
+        <ul><li>Manpower was selected again through a competitive tender.</li><li>Secured budget approval for five years of recruitment services.</li><li>Aligned the service scope with current and future hiring needs.</li></ul>
+        <p class="tools"><b>Skills:</b> Vendor Management · Requirements Gathering · Procurement · Budget Planning · Stakeholder Management</p>
+      </details>
+    </article>
+  </div>
+</div></section>
+
+<section class="band alt" id="education"><div class="wrap">
+  <h2>Education &amp; certificates</h2>
+  <p class="lead">People Analytics taught me to turn HR data into decisions. Information Systems Business Analysis is teaching me to analyze the processes and systems behind that data, from gathering requirements to recommending solutions.</p>
+
+  <table class="stack">
+    <thead><tr><th>Program</th><th>Institution</th><th>Dates</th><th>Documents</th></tr></thead>
+    <tbody>
+      <tr><td><b>Information Systems Business Analysis</b> (postgraduate, in progress)</td><td>George Brown College, Toronto</td><td class="nowrap">Sep 2026 – Present</td><td><a href="Transcript_GBC.pdf" target="_blank" rel="noopener">Unofficial transcript</a></td></tr>
+      <tr><td><b>People Analytics</b> (postgraduate)</td><td>George Brown College, Toronto</td><td class="nowrap">Sep 2025 – Aug 2026</td><td><a href="Certificate_People_Analytics.pdf" target="_blank" rel="noopener">Certificate</a></td></tr>
+      <tr><td><b>Bachelor's Degree in Administration</b></td><td>Universidad de Lima, Peru</td><td class="nowrap">May 2017 – Aug 2022</td><td><a href="Diploma_Universidad_de_Lima.pdf" target="_blank" rel="noopener">Diploma</a></td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="subh">Certificates</h3>
+  <table class="stack">
+    <thead><tr><th>Certificate</th><th>Issuer</th><th>Date</th><th>Document</th></tr></thead>
+    <tbody>
+      <tr><td><b>Smart Serve Certification</b></td><td>Smart Serve Ontario</td><td class="nowrap">Sep 2025</td><td><a href="Smart_Serve.pdf" target="_blank" rel="noopener">Certificate</a></td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="subh">Letters of recommendation</h3>
+  <p style="margin:0">Available upon request.</p>
+
+  <h3 class="subh">Volunteer experience</h3>
+  <table class="stack">
+    <thead><tr><th>Date</th><th>Organization</th><th>Contribution</th></tr></thead>
+    <tbody>
+      <tr><td class="nowrap">Feb 2025</td><td>Ronald McDonald House Charities</td><td>Organized recreational activities and supported families of hospitalized children</td></tr>
+      <tr><td class="nowrap">Jun 2024</td><td>Telefónica Foundation</td><td>Planted over 1,000 trees with the team in a reforestation campaign</td></tr>
+      <tr><td class="nowrap">Jul 2023</td><td>Asociación ALVA</td><td>Built 30+ dog houses for a shelter's rescued animals</td></tr>
+      <tr><td class="nowrap">Mar 2023</td><td>HAZla por tu Playa</td><td>Took part in a local beach cleanup</td></tr>
+      <tr><td class="nowrap">Dec 2022</td><td>Telefónica Foundation (INABIF)</td><td>Organized and set up a dining area for children</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Let's connect</h2>
+    <p>I'm open to HR Analyst, People Analytics, HRIS and Business Analyst opportunities in Toronto.</p>
+  </div>
+  <div class="clist">
+    <a href="mailto:marcelotello10099@gmail.com"><small>Email</small>marcelotello10099@gmail.com</a>
+    <a href="https://www.linkedin.com/in/marcelo-tello7bb379206/" target="_blank" rel="noopener"><small>LinkedIn</small>linkedin.com/in/marcelo-tello7bb379206</a>
+    <div><small>Location</small>Toronto, ON</div>
+  </div>
+</div></section>
+
+<footer>© 2026 Marcelo Tello · Toronto, ON</footer>
+
+<script>
+{
+  new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+  for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}
+}
+</script>
+</body>
+</html>
